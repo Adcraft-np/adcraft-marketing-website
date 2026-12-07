@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Preview any website URL, custom HTML/CSS code, or design screenshot across 25+ real phone frames including iPhone 15-18, iPhone Duo, Samsung Galaxy S24-S27, Z Fold, and Pixel."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Phone Preview Lab | Multi-Device & Foldable Website Previewer" />
+    <meta
+      property="og:description"
+      content="Test any website URL, HTML snippet, or mockup side-by-side on iPhone 15-18, iPhone Duo, Galaxy S24-S27 Ultra, Z Fold, and more."
+    />
+    <meta property="og:url" content="https://adande017.github.io/phone-preview-lab/" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <title>Phone Preview Lab | Test Any Site on 25+ Phone Models</title>
+    <style>
+      :root {
+        --bg: #0e0d0c;
+        --panel: #171513;
+        --panel-2: #211e1b;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --fg: #f7f4ee;
+        --muted: #a49c91;
+        --accent: #d97242;
+        --accent-soft: rgba(217, 114, 66, 0.14);
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        background: radial-gradient(circle at top, #231e19 0%, var(--bg) 56%);
+        color: var(--fg);
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+      }
+
+      /* Top Studio Bar */
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(18, 16, 14, 0.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #f09464, #c55727);
+        display: grid;
+        place-items: center;
+        color: #161210;
+        font-weight: 800;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .brand strong { font-size: 14px; letter-spacing: -0.015em; display: block; }
+      .brand span { font-size: 11px; color: var(--muted); display: block; }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .group {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      button, select, input, textarea {
+        font-family: inherit;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1;
+        padding: 7px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: background 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms var(--ease-out);
+      }
+      button:hover { color: var(--fg); background: rgba(255, 255, 255, 0.08); }
+      button:active { transform: scale(0.97); }
+      button.active { background: #f7f4ee; color: #161310; font-weight: 600; }
+      button.primary-btn {
+        background: var(--accent);
+        color: #fffaf5;
+        font-weight: 600;
+        padding: 9px 15px;
+      }
+      button.primary-btn:hover { filter: brightness(1.08); background: var(--accent); color: #fffaf5; }
+
+      select.device-select {
+        appearance: none;
+        background: var(--panel-2);
+        color: var(--fg);
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        padding: 8px 30px 8px 13px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        min-width: 210px;
+        background-image: linear-gradient(45deg, transparent 50%, #c8c0b4 50%), linear-gradient(135deg, #c8c0b4 50%, transparent 50%);
+        background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+      }
+      select.device-select:focus { border-color: var(--accent); }
+
+      /* Universal Input Bar (URL / HTML / Screenshot) */
+      .input-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(23, 21, 19, 0.85);
+      }
+      .url-form {
+        display: flex;
+        flex: 1;
+        min-width: 260px;
+        align-items: center;
+        gap: 8px;
+      }
+      .url-input {
+        flex: 1;
+        min-width: 180px;
+        height: 36px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: #100f0e;
+        color: var(--fg);
+        padding: 0 14px;
+        font-size: 13px;
+        outline: none;
+      }
+      .url-input:focus { border-color: var(--accent); }
+      .url-input::placeholder { color: #756e65; }
+      .preset-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+      .preset-pills button {
+        border: 1px solid var(--border);
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      /* Main Layout */
+      main {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        main { grid-template-columns: 1fr; }
+      }
+      aside {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 15px;
+        display: grid;
+        gap: 14px;
+        max-height: calc(100dvh - 138px);
+        overflow-y: auto;
+      }
+      .section-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 7px;
+      }
+
+      /* Custom Size Row */
+      .custom-dim-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 6px;
+        align-items: center;
+      }
+      .mini-input {
+        width: 100%;
+        height: 32px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: #100f0e;
+        color: var(--fg);
+        padding: 0 9px;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* HTML / Image Panels inside Sidebar */
+      .code-box {
+        width: 100%;
+        min-height: 150px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: #100f0e;
+        color: #f3eadb;
+        padding: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        resize: vertical;
+        outline: none;
+      }
+      .code-box:focus { border-color: var(--accent); }
+      .drop-zone {
+        border: 1px dashed var(--border-strong);
+        border-radius: 14px;
+        padding: 16px 12px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.02);
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .drop-zone:hover { border-color: var(--accent); color: var(--fg); }
+
+      .spec-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px;
+        font-size: 11px;
+      }
+      .spec-grid div span { display: block; color: var(--muted); font-size: 10px; }
+      .spec-grid div strong { font-variant-numeric: tabular-nums; font-size: 11.5px; }
+
+      .tip-box {
+        background: var(--accent-soft);
+        border: 1px solid rgba(217, 114, 66, 0.32);
+        border-radius: 14px;
+        padding: 11px;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #f4e6db;
+      }
+      .tip-box a { color: #ffd4b8; }
+
+      /* Stage */
+      .stage-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        min-height: calc(100dvh - 150px);
+      }
+      .stage-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 12px;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .stage-pill {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: var(--fg);
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .stage-devices {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 28px;
+        width: 100%;
+      }
+      .device-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .device-slot-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .scale-holder {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      /* Hardware Bezels */
+      .phone-bezel {
+        position: relative;
+        flex-shrink: 0;
+        background: #0a0a0a;
+        padding: 12px;
+        box-shadow:
+          0 0 0 2px #3c3834,
+          0 0 0 5px #151311,
+          0 30px 80px rgba(0, 0, 0, 0.65);
+        transition: width 240ms var(--ease-out), height 240ms var(--ease-out), border-radius 220ms ease;
+      }
+      .phone-bezel.style-iphone { border-radius: 50px; }
+      .phone-bezel.style-iphone .phone-screen { border-radius: 40px; }
+      .phone-bezel.style-ultra {
+        border-radius: 20px;
+        box-shadow: 0 0 0 2px #524d47, 0 0 0 5px #191715, 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+      .phone-bezel.style-ultra .phone-screen { border-radius: 12px; }
+      .phone-bezel.style-galaxy { border-radius: 40px; }
+      .phone-bezel.style-galaxy .phone-screen { border-radius: 30px; }
+      .phone-bezel.style-fold {
+        border-radius: 30px;
+        box-shadow: 0 0 0 2px #4c4640, 0 0 0 6px #181614, 0 32px 90px rgba(0, 0, 0, 0.72);
+      }
+      .phone-bezel.style-fold .phone-screen { border-radius: 20px; }
+      .phone-bezel.style-classic { border-radius: 36px; padding: 44px 14px; }
+      .phone-bezel.style-classic .phone-screen { border-radius: 6px; }
+
+      .phone-screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+      }
+      .status-bar {
+        height: 34px;
+        background: #f6f4ef;
+        color: #181410;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        font-size: 11px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 5;
+      }
+      .dark-chrome .status-bar,
+      .dark-chrome .home-indicator {
+        background: #121212;
+        color: #f4f4f5;
+      }
+      .dark-chrome .home-indicator span { background: rgba(255, 255, 255, 0.35); }
+      .dynamic-island {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 96px;
+        height: 24px;
+        border-radius: 999px;
+        background: #0c0c0c;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      .punch-hole {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #0e0e0e;
+      }
+      .fold-hinge {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 18px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 10;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.14) 44%,
+          rgba(255, 255, 255, 0.35) 50%,
+          rgba(0, 0, 0, 0.14) 56%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+      .fold-hinge::after {
+        content: "FOLD CREASE";
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(24, 20, 16, 0.78);
+        color: #ffd8a8;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        padding: 3px 6px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .hide-hinge .fold-hinge { display: none; }
+      .hide-chrome .status-bar,
+      .hide-chrome .home-indicator { display: none; }
+
+      iframe {
+        width: 100%;
+        flex: 1;
+        border: 0;
+        background: #ffffff;
+      }
+      .img-viewer {
+        width: 100%;
+        flex: 1;
+        overflow-y: auto;
+        background: #141210;
+        display: none;
+      }
+      .img-viewer img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .home-indicator {
+        height: 20px;
+        background: #f6f4ef;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .home-indicator span {
+        width: 118px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(24, 20, 16, 0.28);
+      }
+      .toast {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 60;
+        background: #f7f4ee;
+        color: #161310;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      }
+      .toast.show { opacity: 1; transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PL</div>
+        <div>
+          <strong>Phone Preview Lab</strong>
+          <span>Preview any website, HTML code, or mockup on 25+ phones</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="primarySelect" class="device-select" aria-label="Select primary phone model"></select>
+
+        <div class="group" id="zoomGroup" aria-label="Preview zoom">
+          <button type="button" data-zoom="auto" class="active">Auto Fit</button>
+          <button type="button" data-zoom="0.75">75%</button>
+          <button type="button" data-zoom="1">100%</button>
+        </div>
+
+        <div class="group">
+          <button type="button" id="compareBtn">Side-by-Side</button>
+          <button type="button" id="rotateBtn">Rotate</button>
+          <button type="button" id="hingeBtn" class="active">Fold Guide</button>
+          <button type="button" id="darkBarBtn">Dark Bar</button>
+          <button type="button" id="chromeBtn" class="active">Frame</button>
+          <button type="button" id="shareBtn">Share Link</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Switcher & Live URL Bar -->
+    <section class="input-bar" aria-label="Content source">
+      <div class="group" id="modeGroup" role="tablist" aria-label="Preview input mode">
+        <button type="button" role="tab" data-mode="url" class="active">Website URL</button>
+        <button type="button" role="tab" data-mode="html">HTML / CSS Code</button>
+        <button type="button" role="tab" data-mode="image">Upload Mockup</button>
+      </div>
+
+      <form class="url-form" id="urlForm">
+        <input
+          id="urlInput"
+          class="url-input"
+          type="text"
+          value="https://adande017.github.io/acharya-dhunro-pasal/"
+          placeholder="Paste any website URL (e.g. https://yoursite.com or http://localhost:3000)"
+          aria-label="Website URL to preview"
+        />
+        <button type="submit" class="primary-btn">Preview</button>
+        <button type="button" id="reloadBtn" style="border: 1px solid var(--border)">Reload</button>
+      </form>
+
+      <div class="preset-pills" id="presetPills" aria-label="Demo websites">
+        <button type="button" data-url="https://adande017.github.io/acharya-dhunro-pasal/">Acharya Dhunro Pasal</button>
+        <button type="button" data-url="https://en.m.wikipedia.org/wiki/Kathmandu">Wikipedia</button>
+        <button type="button" data-url="https://example.com/">Example.com</button>
+      </div>
+    </section>
+
+    <main>
+      <aside>
+        <div>
+          <p class="section-label">Custom Viewport Size</p>
+          <div class="custom-dim-row">
+            <input id="customW" class="mini-input" type="number" min="280" max="1400" value="390" aria-label="Custom width" />
+            <input id="customH" class="mini-input" type="number" min="400" max="1600" value="844" aria-label="Custom height" />
+            <button type="button" id="applyCustomBtn" class="active" style="padding: 8px 11px">Apply</button>
+          </div>
+        </div>
+
+        <!-- HTML Mode Editor -->
+        <div id="htmlPanel" style="display: none">
+          <p class="section-label">Live HTML / CSS Snippet</p>
+          <textarea id="htmlCode" class="code-box" spellcheck="false" aria-label="Paste HTML code to preview"></textarea>
+          <div style="display: flex; gap: 6px; margin-top: 8px">
+            <button type="button" id="runHtmlBtn" class="primary-btn" style="flex: 1">Render in Phone</button>
+            <label class="preset-pills" style="cursor: pointer">
+              <span style="display: inline-block; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 11px; color: var(--fg)">Upload .html</span>
+              <input id="htmlFileInput" type="file" accept=".html,.htm" style="display: none" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Mockup Image Uploader -->
+        <div id="imagePanel" style="display: none">
+          <p class="section-label">Upload Design Screenshot / Figma Export</p>
+          <label class="drop-zone" for="imgFileInput">
+            <strong style="display: block; color: var(--fg); margin-bottom: 4px">Click to choose PNG, JPG, or WebP</strong>
+            <span>Preview your UI mockup inside any phone or foldable hinge.</span>
+          </label>
+          <input id="imgFileInput" type="file" accept="image/png,image/jpeg,image/webp" style="display: none" />
+        </div>
+
+        <div>
+          <p class="section-label">Active Device CSS Specs</p>
+          <div class="spec-grid">
+            <div><span>Viewport</span><strong id="specViewport">780 × 860</strong></div>
+            <div><span>CSS Breakpoint</span><strong id="specBp">md (≥768px)</strong></div>
+            <div><span>Hardware</span><strong id="specNotch">iOS · Dynamic Island</strong></div>
+            <div><span>Form Factor</span><strong id="specForm">Foldable Dual-Pane</strong></div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>Blank frame on a site?</strong> Some big sites (like Google or banks) block iframes via
+          <code>X-Frame-Options</code>. Switch to <strong>HTML / CSS Code</strong> or <strong>Upload Mockup</strong>
+          mode above to test any design without iframe limits, or test your own live site / localhost URL directly.
+        </div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-bar" id="stageBar"></div>
+        <div class="stage-devices" id="stageDevices">
+          <div class="device-slot" id="primarySlot">
+            <div class="device-slot-title" id="primaryTitle"></div>
+            <div class="scale-holder" id="primaryHolder">
+              <div class="phone-bezel style-fold" id="primaryBezel">
+                <div class="phone-screen">
+                  <div class="status-bar">
+                    <span class="js-clock">9:41</span>
+                    <span id="primaryNotch"></span>
+                    <span>5G · 100%</span>
+                  </div>
+                  <div class="fold-hinge" id="primaryHinge" aria-hidden="true"></div>
+                  <iframe
+                    id="primaryFrame"
+                    src="https://adande017.github.io/acharya-dhunro-pasal/"
+                    title="Primary Device Preview"
+                    referrerpolicy="no-referrer"
+                  ></iframe>
+                  <div class="img-viewer" id="primaryImgWrap"><img id="primaryImg" alt="Uploaded design mockup" /></div>
+                  <div class="home-indicator"><span aria-hidden="true"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-slot" id="secondarySlot" style="display: none">
+            <div class="device-slot-title">
+              <select
+                id="secondarySelect"
+                class="device-select"
+                style="min-width: 195px; padding: 6px 26px 6px 11px"
+                aria-label="Compare second phone model"
+              ></select>
+            </div>
+            <div class="scale-holder" id="secondaryHolder">
+              <div class="phone-bezel style-ultra" id="secondaryBezel">
+                <div class="phone-screen">
+                  <div class="status-bar">
+                    <span class="js-clock">9:41</span>
+                    <span id="secondaryNotch"></span>
+                    <span>5G · 100%</span>
+                  </div>
+                  <div class="fold-hinge" id="secondaryHinge" aria-hidden="true"></div>
+                  <iframe
+                    id="secondaryFrame"
+                    title="Comparison Device Preview"
+                    referrerpolicy="no-referrer"
+                  ></iframe>
+                  <div class="img-viewer" id="secondaryImgWrap"><img id="secondaryImg" alt="Uploaded design mockup comparison" /></div>
+                  <div class="home-indicator"><span aria-hidden="true"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const SAMPLE_HTML = `<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f6f4ef; color: #181410; padding: 28px 20px; }
+    .card { background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,.06); max-width: 680px; margin: 0 auto; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+    p { color: #665e54; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+    .tile { background: #f6f4ef; border-radius: 16px; padding: 14px; }
+    .btn { display: inline-block; margin-top: 16px; background: #181410; color: #fff; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#b5522a;text-transform:uppercase;margin:0 0 8px">Live HTML Preview</p>
+    <h1>Test your layout on every screen.</h1>
+    <p>Edit this HTML in the left panel or paste your own code to check spacing, fold crease alignment, and breakpoints.</p>
+    <div class="grid">
+      <div class="tile"><strong>Left Pane</strong><p style="margin:6px 0 0;font-size:13px">See how cards split cleanly across iPhone Duo and Galaxy Z Fold.</p></div>
+      <div class="tile"><strong>Right Pane</strong><p style="margin:6px 0 0;font-size:13px">Stacks neatly on compact 360px Android screens.</p></div>
+    </div>
+    <a class="btn" href="#demo">Sample Action</a>
+  </div>
+</body>
+</html>`;
+
+      const DEVICES = [
+        // Foldables & Duo
+        { id: "iphone-duo-open", name: "iPhone Duo (Unfolded)", category: ["apple", "foldable"], w: 780, h: 860, style: "fold", notch: "island", os: "iOS Dual-Screen", form: "Foldable Dual-Pane", foldable: true },
+        { id: "iphone-duo-cover", name: "iPhone Duo (Folded Cover)", category: ["apple", "foldable"], w: 390, h: 844, style: "iphone", notch: "island", os: "iOS Cover Screen", form: "Foldable Cover", foldable: false },
+        { id: "galaxy-z-fold-open", name: "Samsung Galaxy Z Fold (Open)", category: ["samsung", "foldable"], w: 717, h: 882, style: "fold", notch: "punch", os: "Android One UI", form: "Foldable Inner Display", foldable: true },
+        { id: "galaxy-z-fold-cover", name: "Samsung Galaxy Z Fold (Cover)", category: ["samsung", "foldable"], w: 344, h: 882, style: "galaxy", notch: "punch", os: "Android One UI", form: "Narrow Cover Display", foldable: false },
+        { id: "galaxy-z-flip", name: "Samsung Galaxy Z Flip", category: ["samsung", "foldable"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android One UI", form: "Tall Clamshell", foldable: false },
+
+        // Apple iPhone 15 - 18
+        { id: "iphone-15", name: "iPhone 15 / 15 Pro", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        { id: "iphone-15-pm", name: "iPhone 15 Pro Max", category: ["apple"], w: 430, h: 932, style: "iphone", notch: "island", os: "iOS", form: "6.7\" Dynamic Island" },
+        { id: "iphone-16", name: "iPhone 16", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        { id: "iphone-16-pro", name: "iPhone 16 Pro", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Dynamic Island" },
+        { id: "iphone-16-pm", name: "iPhone 16 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Dynamic Island" },
+        { id: "iphone-17", name: "iPhone 17", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" ProMotion" },
+        { id: "iphone-17-air", name: "iPhone 17 Air", category: ["apple"], w: 420, h: 912, style: "iphone", notch: "island", os: "iOS", form: "6.6\" Ultra-Thin" },
+        { id: "iphone-17-pm", name: "iPhone 17 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Pro Max" },
+        { id: "iphone-18", name: "iPhone 18", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Next-Gen" },
+        { id: "iphone-18-pm", name: "iPhone 18 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Next-Gen Max" },
+        { id: "iphone-se", name: "iPhone SE (Compact)", category: ["apple"], w: 375, h: 667, style: "classic", notch: "none", os: "iOS", form: "4.7\" Classic Bezel" },
+
+        // Samsung Galaxy S24 - S27
+        { id: "galaxy-s24", name: "Samsung Galaxy S24", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
+        { id: "galaxy-s24-ultra", name: "Samsung Galaxy S24 Ultra", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.8\" Sharp Titanium" },
+        { id: "galaxy-s25", name: "Samsung Galaxy S25", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
+        { id: "galaxy-s25-ultra", name: "Samsung Galaxy S25 Ultra", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Titanium Ultra" },
+        { id: "galaxy-s27", name: "Samsung Galaxy S27", category: ["samsung"], w: 384, h: 832, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.3\" Next-Gen Galaxy" },
+        { id: "galaxy-s27-ultra", name: "Samsung Galaxy S27 Ultra", category: ["samsung"], w: 420, h: 932, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Next-Gen Ultra" },
+
+        // Pixel, Standard Android, Tablet, Custom
+        { id: "pixel-9-pro", name: "Google Pixel 9 Pro", category: ["android"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android", form: "6.3\" Pixel" },
+        { id: "android-budget", name: "Android Standard (Redmi/Realme)", category: ["android"], w: 360, h: 800, style: "galaxy", notch: "punch", os: "Android", form: "Standard Mobile" },
+        { id: "ipad-mini", name: "iPad Mini / Tablet", category: ["apple", "android"], w: 768, h: 1024, style: "fold", notch: "none", os: "Tablet", form: "md Breakpoint (768px)" },
+      ];
+
+      let customDevice = null;
+      let primaryId = "iphone-duo-open";
+      let secondaryId = "galaxy-s25-ultra";
+      let mode = "url"; // "url" | "html" | "image"
+      let currentUrl = "https://adande017.github.io/acharya-dhunro-pasal/";
+      let currentImageUrl = "";
+      let compareMode = false;
+      let landscape = false;
+      let showChrome = true;
+      let darkBar = false;
+      let showHinge = true;
+      let zoomMode = "auto";
+
+      const primarySelect = document.getElementById("primarySelect");
+      const secondarySelect = document.getElementById("secondarySelect");
+      const modeGroup = document.getElementById("modeGroup");
+      const urlForm = document.getElementById("urlForm");
+      const urlInput = document.getElementById("urlInput");
+      const presetPills = document.getElementById("presetPills");
+      const htmlPanel = document.getElementById("htmlPanel");
+      const htmlCode = document.getElementById("htmlCode");
+      const runHtmlBtn = document.getElementById("runHtmlBtn");
+      const htmlFileInput = document.getElementById("htmlFileInput");
+      const imagePanel = document.getElementById("imagePanel");
+      const imgFileInput = document.getElementById("imgFileInput");
+      const stageBar = document.getElementById("stageBar");
+      const primaryTitle = document.getElementById("primaryTitle");
+      const primaryHolder = document.getElementById("primaryHolder");
+      const primaryBezel = document.getElementById("primaryBezel");
+      const primaryNotch = document.getElementById("primaryNotch");
+      const primaryHinge = document.getElementById("primaryHinge");
+      const primaryFrame = document.getElementById("primaryFrame");
+      const primaryImgWrap = document.getElementById("primaryImgWrap");
+      const primaryImg = document.getElementById("primaryImg");
+      const secondarySlot = document.getElementById("secondarySlot");
+      const secondaryHolder = document.getElementById("secondaryHolder");
+      const secondaryBezel = document.getElementById("secondaryBezel");
+      const secondaryNotch = document.getElementById("secondaryNotch");
+      const secondaryHinge = document.getElementById("secondaryHinge");
+      const secondaryFrame = document.getElementById("secondaryFrame");
+      const secondaryImgWrap = document.getElementById("secondaryImgWrap");
+      const secondaryImg = document.getElementById("secondaryImg");
+      const zoomGroup = document.getElementById("zoomGroup");
+      const compareBtn = document.getElementById("compareBtn");
+      const rotateBtn = document.getElementById("rotateBtn");
+      const hingeBtn = document.getElementById("hingeBtn");
+      const darkBarBtn = document.getElementById("darkBarBtn");
+      const chromeBtn = document.getElementById("chromeBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const reloadBtn = document.getElementById("reloadBtn");
+      const toastEl = document.getElementById("toast");
+
+      htmlCode.value = SAMPLE_HTML;
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function normalizeSafeHttpUrl(raw) {
+        const trimmed = String(raw || "").trim();
+        if (!trimmed) return null;
+        const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        try {
+          const parsed = new URL(withProto);
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+          return parsed.toString();
+        } catch {
+          return null;
+        }
+      }
+
+      function getDevice(id) {
+        if (id === "custom" && customDevice) return customDevice;
+        return DEVICES.find((d) => d.id === id) || DEVICES[0];
+      }
+
+      function tailwindBreakpoint(w) {
+        if (w >= 1024) return "lg (≥1024px)";
+        if (w >= 768) return "md (≥768px)";
+        if (w >= 640) return "sm (≥640px)";
+        return "< sm (mobile)";
+      }
+
+      function syncClock() {
+        const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        document.querySelectorAll(".js-clock").forEach((el) => { el.textContent = t; });
+      }
+      syncClock();
+      setInterval(syncClock, 30000);
+
+      function populateDropdowns() {
+        const list = customDevice ? [customDevice, ...DEVICES] : DEVICES;
+        primarySelect.innerHTML = "";
+        secondarySelect.innerHTML = "";
+        for (const d of list) {
+          const opt1 = document.createElement("option");
+          opt1.value = d.id;
+          opt1.textContent = `${d.name} (${d.w}×${d.h})`;
+          if (d.id === primaryId) opt1.selected = true;
+          primarySelect.appendChild(opt1);
+
+          const opt2 = document.createElement("option");
+          opt2.value = d.id;
+          opt2.textContent = `${d.name} (${d.w}×${d.h})`;
+          if (d.id === secondaryId) opt2.selected = true;
+          secondarySelect.appendChild(opt2);
+        }
+      }
+
+      function computeScale(bezelW, bezelH) {
+        if (zoomMode !== "auto") return Number(zoomMode);
+        const availW = Math.max(320, window.innerWidth - (window.innerWidth > 980 ? 360 : 40));
+        const availH = Math.max(460, window.innerHeight - 210);
+        const slotAvailW = compareMode ? (availW - 36) / 2 : availW;
+        const s = Math.min(1, slotAvailW / bezelW, availH / bezelH);
+        return Math.max(0.42, Math.round(s * 100) / 100);
+      }
+
+      function applyContentToFrames() {
+        const frames = compareMode ? [primaryFrame, secondaryFrame] : [primaryFrame];
+        const imgWraps = [primaryImgWrap, secondaryImgWrap];
+        const imgs = [primaryImg, secondaryImg];
+
+        if (mode === "image") {
+          primaryFrame.style.display = "none";
+          secondaryFrame.style.display = "none";
+          imgWraps.forEach((w) => { w.style.display = "block"; });
+          if (currentImageUrl) {
+            imgs.forEach((img) => { img.src = currentImageUrl; });
+          }
+          return;
+        }
+
+        primaryFrame.style.display = "block";
+        secondaryFrame.style.display = "block";
+        imgWraps.forEach((w) => { w.style.display = "none"; });
+
+        if (mode === "html") {
+          const code = htmlCode.value;
+          for (const f of frames) {
+            f.setAttribute("sandbox", "allow-scripts");
+            f.removeAttribute("src");
+            f.srcdoc = code;
+          }
+        } else {
+          for (const f of frames) {
+            f.removeAttribute("sandbox");
+            f.removeAttribute("srcdoc");
+            f.src = currentUrl;
+          }
+        }
+      }
+
+      function applyDeviceToSlot(device, holder, bezel, notchEl, hingeEl, titleEl) {
+        const w = landscape ? device.h : device.w;
+        const h = landscape ? device.w : device.h;
+        const extraH = device.style === "classic" ? 88 : 24;
+        const extraW = device.style === "classic" ? 28 : 24;
+        const bezelW = w + extraW;
+        const bezelH = h + extraH;
+        const scale = computeScale(bezelW, bezelH);
+
+        if (titleEl) {
+          titleEl.innerHTML = `<strong style="color:#f7f4ee">${device.name}</strong><span>${w} × ${h} px · ${tailwindBreakpoint(w)} · ${Math.round(scale * 100)}%</span>`;
+        }
+
+        holder.style.width = `${Math.round(bezelW * scale)}px`;
+        holder.style.height = `${Math.round(bezelH * scale)}px`;
+        bezel.className = `phone-bezel style-${device.style}${showChrome ? "" : " hide-chrome"}${showHinge ? "" : " hide-hinge"}${darkBar ? " dark-chrome" : ""}`;
+        bezel.style.width = `${bezelW}px`;
+        bezel.style.height = `${bezelH}px`;
+        bezel.style.zoom = scale < 1 ? String(scale) : "";
+
+        notchEl.className = device.notch === "island" ? "dynamic-island" : device.notch === "punch" ? "punch-hole" : "";
+        hingeEl.style.display = device.foldable && showHinge ? "block" : "none";
+      }
+
+      function renderSpecs() {
+        const d = getDevice(primaryId);
+        const w = landscape ? d.h : d.w;
+        const h = landscape ? d.w : d.h;
+        document.getElementById("specViewport").textContent = `${w} × ${h} px`;
+        document.getElementById("specBp").textContent = tailwindBreakpoint(w);
+        document.getElementById("specNotch").textContent = `${d.os} · ${d.notch === "island" ? "Dynamic Island" : d.notch === "punch" ? "Punch-Hole" : "Classic"}`;
+        document.getElementById("specForm").textContent = d.form;
+
+        stageBar.innerHTML = `
+          <span class="stage-pill">${d.name}</span>
+          <span>${w} × ${h} px (${landscape ? "Landscape" : "Portrait"})</span>
+          <span>Breakpoint: <strong style="color:#f7f4ee">${tailwindBreakpoint(w)}</strong></span>
+          ${d.foldable ? '<span class="stage-pill" style="border-color:rgba(217,114,66,0.5);color:#ffd8c4">Fold Hinge Guide</span>' : ""}
+        `;
+      }
+
+      function renderStage() {
+        applyDeviceToSlot(getDevice(primaryId), primaryHolder, primaryBezel, primaryNotch, primaryHinge, primaryTitle);
+        if (compareMode) {
+          secondarySlot.style.display = "flex";
+          applyDeviceToSlot(getDevice(secondaryId), secondaryHolder, secondaryBezel, secondaryNotch, secondaryHinge, null);
+          if (mode === "url" && !secondaryFrame.getAttribute("src")) {
+            secondaryFrame.src = currentUrl;
+          } else if (mode === "html" && !secondaryFrame.srcdoc) {
+            secondaryFrame.setAttribute("sandbox", "allow-scripts");
+            secondaryFrame.srcdoc = htmlCode.value;
+          }
+        } else {
+          secondarySlot.style.display = "none";
+        }
+        renderSpecs();
+      }
+
+      function renderAll() {
+        populateDropdowns();
+        renderStage();
+      }
+
+      function switchMode(nextMode) {
+        mode = nextMode;
+        modeGroup.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+        urlForm.style.display = mode === "url" ? "flex" : "none";
+        presetPills.style.display = mode === "url" ? "flex" : "none";
+        htmlPanel.style.display = mode === "html" ? "block" : "none";
+        imagePanel.style.display = mode === "image" ? "block" : "none";
+        applyContentToFrames();
+      }
+
+      modeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        switchMode(btn.dataset.mode);
+      });
+
+      urlForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const safe = normalizeSafeHttpUrl(urlInput.value);
+        if (!safe) {
+          showToast("Enter a valid http:// or https:// website URL.");
+          return;
+        }
+        currentUrl = safe;
+        urlInput.value = safe;
+        applyContentToFrames();
+        showToast("Loaded website in phone frame.");
+      });
+
+      presetPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        currentUrl = btn.dataset.url;
+        urlInput.value = currentUrl;
+        applyContentToFrames();
+      });
+
+      runHtmlBtn.addEventListener("click", () => {
+        applyContentToFrames();
+        showToast("Rendered HTML snippet.");
+      });
+
+      htmlFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        htmlCode.value = await file.text();
+        switchMode("html");
+        showToast(`Loaded ${file.name}`);
+      });
+
+      imgFileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (currentImageUrl) URL.revokeObjectURL(currentImageUrl);
+        currentImageUrl = URL.createObjectURL(file);
+        switchMode("image");
+        showToast(`Loaded mockup: ${file.name}`);
+      });
+
+      document.getElementById("applyCustomBtn").addEventListener("click", () => {
+        const w = Math.max(280, Math.min(1400, Number(document.getElementById("customW").value) || 390));
+        const h = Math.max(400, Math.min(1600, Number(document.getElementById("customH").value) || 844));
+        customDevice = {
+          id: "custom",
+          name: `Custom (${w}×${h})`,
+          category: ["all"],
+          w,
+          h,
+          style: w >= 680 ? "fold" : "galaxy",
+          notch: "punch",
+          os: "Custom",
+          form: "Custom Viewport",
+          foldable: w >= 680,
+        };
+        primaryId = "custom";
+        renderAll();
+      });
+
+      primarySelect.addEventListener("change", () => { primaryId = primarySelect.value; renderAll(); });
+      secondarySelect.addEventListener("change", () => { secondaryId = secondarySelect.value; renderStage(); });
+
+      zoomGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        zoomGroup.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        zoomMode = btn.dataset.zoom;
+        renderStage();
+      });
+
+      compareBtn.addEventListener("click", () => {
+        compareMode = !compareMode;
+        compareBtn.classList.toggle("active", compareMode);
+        renderStage();
+      });
+      rotateBtn.addEventListener("click", () => {
+        landscape = !landscape;
+        rotateBtn.classList.toggle("active", landscape);
+        renderStage();
+      });
+      hingeBtn.addEventListener("click", () => {
+        showHinge = !showHinge;
+        hingeBtn.classList.toggle("active", showHinge);
+        renderStage();
+      });
+      darkBarBtn.addEventListener("click", () => {
+        darkBar = !darkBar;
+        darkBarBtn.classList.toggle("active", darkBar);
+        renderStage();
+      });
+      chromeBtn.addEventListener("click", () => {
+        showChrome = !showChrome;
+        chromeBtn.classList.toggle("active", showChrome);
+        renderStage();
+      });
+      reloadBtn.addEventListener("click", () => {
+        applyContentToFrames();
+      });
+      shareBtn.addEventListener("click", () => {
+        const shareUrl = new URL(window.location.href);
+        shareUrl.searchParams.set("device", primaryId);
+        if (mode === "url") shareUrl.searchParams.set("url", currentUrl);
+        navigator.clipboard?.writeText(shareUrl.toString()).catch(() => {});
+        showToast("Shareable preview link copied!");
+      });
+
+      window.addEventListener("resize", () => {
+        if (zoomMode === "auto") renderStage();
+      });
+
+      // Hydrate from URL query params (?url=...&device=...)
+      const params = new URLSearchParams(window.location.search);
+      const paramDevice = params.get("device");
+      if (paramDevice && DEVICES.some((d) => d.id === paramDevice)) {
+        primaryId = paramDevice;
+      }
+      const paramUrl = normalizeSafeHttpUrl(params.get("url"));
+      if (paramUrl) {
+        currentUrl = paramUrl;
+        urlInput.value = paramUrl;
+      }
+
+      renderAll();
+      applyContentToFrames();
+    </script>
+  </body>
+</html>
