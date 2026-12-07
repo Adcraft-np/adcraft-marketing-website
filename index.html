@@ -319,6 +319,34 @@
         gap: 12px;
         min-height: calc(100dvh - 150px);
       }
+      .duo-quick-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+      }
+      .duo-badge {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffd8c4;
+        padding: 0 6px 0 4px;
+      }
+      .duo-quick-bar button {
+        border: 1px solid var(--border);
+        font-size: 11px;
+        padding: 6px 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      .duo-quick-bar button.active {
+        border-color: transparent;
+      }
       .stage-bar {
         display: flex;
         flex-wrap: wrap;
@@ -649,6 +677,16 @@
       </aside>
 
       <section class="stage-wrap">
+        <div class="duo-quick-bar" id="duoQuickBar" aria-label="iPhone Duo screen sizes">
+          <span class="duo-badge">iPhone Duo</span>
+          <button type="button" data-device="iphone-duo-open">Unfolded 890×626</button>
+          <button type="button" data-device="iphone-duo-safari-p">Inner Safari 669×902</button>
+          <button type="button" data-device="iphone-duo-safari-l">Inner Land 951×620</button>
+          <button type="button" data-device="iphone-duo-split">Split View 385×867</button>
+          <button type="button" data-device="iphone-duo-cover">Cover 466×678</button>
+          <button type="button" data-device="iphone-duo-cover-safari">Cover Safari 382×618</button>
+          <button type="button" data-device="iphone-duo-cover-land">Cover Land 594×406</button>
+        </div>
         <div class="stage-bar" id="stageBar"></div>
         <div class="stage-devices" id="stageDevices">
           <div class="device-slot" id="primarySlot">
@@ -740,38 +778,45 @@
 </html>`;
 
       const DEVICES = [
-        // Foldables & Duo
-        { id: "iphone-duo-open", name: "iPhone Duo (Unfolded)", category: ["apple", "foldable"], w: 780, h: 860, style: "fold", notch: "island", os: "iOS Dual-Screen", form: "Foldable Dual-Pane", foldable: true },
-        { id: "iphone-duo-cover", name: "iPhone Duo (Folded Cover)", category: ["apple", "foldable"], w: 390, h: 844, style: "iphone", notch: "island", os: "iOS Cover Screen", form: "Foldable Cover", foldable: false },
-        { id: "galaxy-z-fold-open", name: "Samsung Galaxy Z Fold (Open)", category: ["samsung", "foldable"], w: 717, h: 882, style: "fold", notch: "punch", os: "Android One UI", form: "Foldable Inner Display", foldable: true },
-        { id: "galaxy-z-fold-cover", name: "Samsung Galaxy Z Fold (Cover)", category: ["samsung", "foldable"], w: 344, h: 882, style: "galaxy", notch: "punch", os: "Android One UI", form: "Narrow Cover Display", foldable: false },
-        { id: "galaxy-z-flip", name: "Samsung Galaxy Z Flip", category: ["samsung", "foldable"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android One UI", form: "Tall Clamshell", foldable: false },
+        // iPhone Duo (Official 7.6" Inner 1878×2670 @3x & 5.4" Cover 1398×2034 @3x)
+        { id: "iphone-duo-open", name: "iPhone Duo — Unfolded (7.6\" Inner)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 890, h: 626, style: "fold", notch: "island", os: "iOS · 3x (1878×2670)", form: "7.6\" Inner Full Display", foldable: true },
+        { id: "iphone-duo-safari-p", name: "iPhone Duo — Inner Safari (Portrait)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 669, h: 902, style: "fold", notch: "island", os: "iOS Safari · 3x", form: "7.6\" Inner Safari (SVH 867)", foldable: true },
+        { id: "iphone-duo-safari-l", name: "iPhone Duo — Inner Safari (Landscape)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 951, h: 620, style: "fold", notch: "island", os: "iOS Safari · 3x", form: "7.6\" Inner Landscape (SVH 585)", foldable: true },
+        { id: "iphone-duo-split", name: "iPhone Duo — Split View (Half Pane)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 385, h: 867, style: "iphone", notch: "island", os: "iOS Split View · 3x", form: "Side-by-Side App Pane", foldable: false },
+        { id: "iphone-duo-cover", name: "iPhone Duo — Cover Display (5.4\" Full)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 466, h: 678, style: "iphone", notch: "island", os: "iOS · 3x (1398×2034)", form: "5.4\" Passport Cover", foldable: false },
+        { id: "iphone-duo-cover-safari", name: "iPhone Duo — Cover Safari (Portrait)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 382, h: 618, style: "iphone", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover w/ Side Toolbar", foldable: false },
+        { id: "iphone-duo-cover-land", name: "iPhone Duo — Cover Safari (Landscape)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 594, h: 406, style: "iphone", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover Landscape", foldable: false },
+
+        // Other Foldables
+        { id: "galaxy-z-fold-open", name: "Samsung Galaxy Z Fold (Open)", group: "Other Foldables", category: ["samsung", "foldable"], w: 717, h: 882, style: "fold", notch: "punch", os: "Android One UI", form: "Foldable Inner Display", foldable: true },
+        { id: "galaxy-z-fold-cover", name: "Samsung Galaxy Z Fold (Cover)", group: "Other Foldables", category: ["samsung", "foldable"], w: 344, h: 882, style: "galaxy", notch: "punch", os: "Android One UI", form: "Narrow Cover Display", foldable: false },
+        { id: "galaxy-z-flip", name: "Samsung Galaxy Z Flip", group: "Other Foldables", category: ["samsung", "foldable"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android One UI", form: "Tall Clamshell", foldable: false },
 
         // Apple iPhone 15 - 18
-        { id: "iphone-15", name: "iPhone 15 / 15 Pro", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
-        { id: "iphone-15-pm", name: "iPhone 15 Pro Max", category: ["apple"], w: 430, h: 932, style: "iphone", notch: "island", os: "iOS", form: "6.7\" Dynamic Island" },
-        { id: "iphone-16", name: "iPhone 16", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
-        { id: "iphone-16-pro", name: "iPhone 16 Pro", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Dynamic Island" },
-        { id: "iphone-16-pm", name: "iPhone 16 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Dynamic Island" },
-        { id: "iphone-17", name: "iPhone 17", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" ProMotion" },
-        { id: "iphone-17-air", name: "iPhone 17 Air", category: ["apple"], w: 420, h: 912, style: "iphone", notch: "island", os: "iOS", form: "6.6\" Ultra-Thin" },
-        { id: "iphone-17-pm", name: "iPhone 17 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Pro Max" },
-        { id: "iphone-18", name: "iPhone 18", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Next-Gen" },
-        { id: "iphone-18-pm", name: "iPhone 18 Pro Max", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Next-Gen Max" },
-        { id: "iphone-se", name: "iPhone SE (Compact)", category: ["apple"], w: 375, h: 667, style: "classic", notch: "none", os: "iOS", form: "4.7\" Classic Bezel" },
+        { id: "iphone-15", name: "iPhone 15 / 15 Pro", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        { id: "iphone-15-pm", name: "iPhone 15 Pro Max", group: "Apple iPhone", category: ["apple"], w: 430, h: 932, style: "iphone", notch: "island", os: "iOS", form: "6.7\" Dynamic Island" },
+        { id: "iphone-16", name: "iPhone 16", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        { id: "iphone-16-pro", name: "iPhone 16 Pro", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Dynamic Island" },
+        { id: "iphone-16-pm", name: "iPhone 16 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Dynamic Island" },
+        { id: "iphone-17", name: "iPhone 17", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" ProMotion" },
+        { id: "iphone-17-air", name: "iPhone 17 Air", group: "Apple iPhone", category: ["apple"], w: 420, h: 912, style: "iphone", notch: "island", os: "iOS", form: "6.6\" Ultra-Thin" },
+        { id: "iphone-17-pm", name: "iPhone 17 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Pro Max" },
+        { id: "iphone-18", name: "iPhone 18", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Next-Gen" },
+        { id: "iphone-18-pm", name: "iPhone 18 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Next-Gen Max" },
+        { id: "iphone-se", name: "iPhone SE (Compact)", group: "Apple iPhone", category: ["apple"], w: 375, h: 667, style: "classic", notch: "none", os: "iOS", form: "4.7\" Classic Bezel" },
 
         // Samsung Galaxy S24 - S27
-        { id: "galaxy-s24", name: "Samsung Galaxy S24", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
-        { id: "galaxy-s24-ultra", name: "Samsung Galaxy S24 Ultra", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.8\" Sharp Titanium" },
-        { id: "galaxy-s25", name: "Samsung Galaxy S25", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
-        { id: "galaxy-s25-ultra", name: "Samsung Galaxy S25 Ultra", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Titanium Ultra" },
-        { id: "galaxy-s27", name: "Samsung Galaxy S27", category: ["samsung"], w: 384, h: 832, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.3\" Next-Gen Galaxy" },
-        { id: "galaxy-s27-ultra", name: "Samsung Galaxy S27 Ultra", category: ["samsung"], w: 420, h: 932, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Next-Gen Ultra" },
+        { id: "galaxy-s24", name: "Samsung Galaxy S24", group: "Samsung Galaxy", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
+        { id: "galaxy-s24-ultra", name: "Samsung Galaxy S24 Ultra", group: "Samsung Galaxy", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.8\" Sharp Titanium" },
+        { id: "galaxy-s25", name: "Samsung Galaxy S25", group: "Samsung Galaxy", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
+        { id: "galaxy-s25-ultra", name: "Samsung Galaxy S25 Ultra", group: "Samsung Galaxy", category: ["samsung"], w: 412, h: 915, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Titanium Ultra" },
+        { id: "galaxy-s27", name: "Samsung Galaxy S27", group: "Samsung Galaxy", category: ["samsung"], w: 384, h: 832, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.3\" Next-Gen Galaxy" },
+        { id: "galaxy-s27-ultra", name: "Samsung Galaxy S27 Ultra", group: "Samsung Galaxy", category: ["samsung"], w: 420, h: 932, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Next-Gen Ultra" },
 
         // Pixel, Standard Android, Tablet, Custom
-        { id: "pixel-9-pro", name: "Google Pixel 9 Pro", category: ["android"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android", form: "6.3\" Pixel" },
-        { id: "android-budget", name: "Android Standard (Redmi/Realme)", category: ["android"], w: 360, h: 800, style: "galaxy", notch: "punch", os: "Android", form: "Standard Mobile" },
-        { id: "ipad-mini", name: "iPad Mini / Tablet", category: ["apple", "android"], w: 768, h: 1024, style: "fold", notch: "none", os: "Tablet", form: "md Breakpoint (768px)" },
+        { id: "pixel-9-pro", name: "Google Pixel 9 Pro", group: "Pixel / Android / Tablet", category: ["android"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android", form: "6.3\" Pixel" },
+        { id: "android-budget", name: "Android Standard (Redmi/Realme)", group: "Pixel / Android / Tablet", category: ["android"], w: 360, h: 800, style: "galaxy", notch: "punch", os: "Android", form: "Standard Mobile" },
+        { id: "ipad-mini", name: "iPad Mini / Tablet", group: "Pixel / Android / Tablet", category: ["apple", "android"], w: 768, h: 1024, style: "fold", notch: "none", os: "Tablet", form: "md Breakpoint (768px)" },
       ];
 
       let customDevice = null;
@@ -791,6 +836,7 @@
       const mainLayout = document.getElementById("mainLayout");
       const sidebarBtn = document.getElementById("sidebarBtn");
       const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const duoQuickBar = document.getElementById("duoQuickBar");
       const primarySelect = document.getElementById("primarySelect");
       const secondarySelect = document.getElementById("secondarySelect");
       const modeGroup = document.getElementById("modeGroup");
@@ -873,22 +919,33 @@
       setInterval(syncClock, 30000);
 
       function populateDropdowns() {
-        const list = customDevice ? [customDevice, ...DEVICES] : DEVICES;
-        primarySelect.innerHTML = "";
-        secondarySelect.innerHTML = "";
-        for (const d of list) {
-          const opt1 = document.createElement("option");
-          opt1.value = d.id;
-          opt1.textContent = `${d.name} (${d.w}×${d.h})`;
-          if (d.id === primaryId) opt1.selected = true;
-          primarySelect.appendChild(opt1);
+        const list = customDevice ? [{ ...customDevice, group: "Custom" }, ...DEVICES] : DEVICES;
+        const fillSelect = (selectEl, selectedId) => {
+          selectEl.innerHTML = "";
+          const groups = new Map();
+          for (const d of list) {
+            const label = d.group || "Devices";
+            if (!groups.has(label)) {
+              const og = document.createElement("optgroup");
+              og.label = label;
+              groups.set(label, og);
+              selectEl.appendChild(og);
+            }
+            const opt = document.createElement("option");
+            opt.value = d.id;
+            opt.textContent = `${d.name} (${d.w}×${d.h})`;
+            if (d.id === selectedId) opt.selected = true;
+            groups.get(label).appendChild(opt);
+          }
+        };
+        fillSelect(primarySelect, primaryId);
+        fillSelect(secondarySelect, secondaryId);
+      }
 
-          const opt2 = document.createElement("option");
-          opt2.value = d.id;
-          opt2.textContent = `${d.name} (${d.w}×${d.h})`;
-          if (d.id === secondaryId) opt2.selected = true;
-          secondarySelect.appendChild(opt2);
-        }
+      function syncDuoQuickBar() {
+        duoQuickBar.querySelectorAll("button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.device === primaryId);
+        });
       }
 
       function computeScale(bezelW, bezelH) {
@@ -996,6 +1053,7 @@
 
       function renderAll() {
         populateDropdowns();
+        syncDuoQuickBar();
         renderStage();
       }
 
@@ -1085,6 +1143,15 @@
           foldable: w >= 680,
         };
         primaryId = "custom";
+        renderAll();
+      });
+
+      duoQuickBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        primaryId = btn.dataset.device;
+        landscape = false;
+        rotateBtn.classList.remove("active");
         renderAll();
       });
 
