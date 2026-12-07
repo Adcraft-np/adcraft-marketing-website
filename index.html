@@ -395,6 +395,12 @@
 
       /* Hardware Bezels */
       .phone-bezel {
+        --ti-rail: linear-gradient(145deg, #52555d 0%, #2c2e33 45%, #1d1e22 100%);
+        --ti-border: #555861;
+        --ti-outer: #17181c;
+        --ti-hinge: linear-gradient(90deg, #2b2d33 0%, #666a75 30%, #868b98 50%, #5c606a 72%, #292b30 100%);
+        --ti-spine: linear-gradient(90deg, #23252a 0%, #555964 38%, #777c8a 58%, #3c3f47 85%, #121316 100%);
+        --ti-btn: #5f636e;
         position: relative;
         flex-shrink: 0;
         background: #0a0a0a;
@@ -403,7 +409,15 @@
           0 0 0 2px #3c3834,
           0 0 0 5px #151311,
           0 30px 80px rgba(0, 0, 0, 0.65);
-        transition: width 240ms var(--ease-out), height 240ms var(--ease-out), border-radius 220ms ease;
+        transition: width 240ms var(--ease-out), height 240ms var(--ease-out), border-radius 220ms ease, padding 220ms ease;
+      }
+      .phone-bezel.finish-star-white {
+        --ti-rail: linear-gradient(145deg, #f3f1eb 0%, #d4d1c9 48%, #b9b5ac 100%);
+        --ti-border: #eceae3;
+        --ti-outer: #9c988f;
+        --ti-hinge: linear-gradient(90deg, #a7a49c 0%, #e4e2dc 32%, #ffffff 50%, #d6d3cb 74%, #9e9b93 100%);
+        --ti-spine: linear-gradient(90deg, #a39f97 0%, #dfddd6 36%, #f8f7f3 58%, #c9c6be 84%, #151515 100%);
+        --ti-btn: #dfddd6;
       }
       .phone-bezel.style-iphone { border-radius: 50px; }
       .phone-bezel.style-iphone .phone-screen { border-radius: 40px; }
@@ -419,8 +433,176 @@
         box-shadow: 0 0 0 2px #4c4640, 0 0 0 6px #181614, 0 32px 90px rgba(0, 0, 0, 0.72);
       }
       .phone-bezel.style-fold .phone-screen { border-radius: 20px; }
+
+      /* Apple iPhone Duo — Unfolded 7.6" Titanium Book Chassis */
+      .phone-bezel.style-duo-open {
+        padding: 14px;
+        border-radius: 28px;
+        background: #0b0b0d;
+        box-shadow:
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+          0 0 0 3px var(--ti-border),
+          0 0 0 6px var(--ti-outer),
+          0 36px 96px rgba(0, 0, 0, 0.78);
+      }
+      .phone-bezel.style-duo-open .phone-screen {
+        border-radius: 18px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      /* Apple iPhone Duo — Folded 5.4" Passport Cover with Titanium Hinge Spine */
+      .phone-bezel.style-duo-cover {
+        padding: 12px 12px 12px 26px;
+        border-radius: 16px 42px 42px 16px;
+        background: #0b0b0d;
+        box-shadow:
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.1),
+          0 0 0 3px var(--ti-border),
+          0 0 0 6px var(--ti-outer),
+          -8px 26px 76px rgba(0, 0, 0, 0.78);
+      }
+      .phone-bezel.style-duo-cover .phone-screen {
+        border-radius: 8px 32px 32px 8px;
+      }
+
       .phone-bezel.style-classic { border-radius: 36px; padding: 44px 14px; }
       .phone-bezel.style-classic .phone-screen { border-radius: 6px; }
+
+      /* Sculpted Hardware Details (Hinge Bridges, Titanium Spine, Touch ID & Volume Buttons) */
+      .hw-frame {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+      }
+      .hw-hinge-top,
+      .hw-hinge-bottom,
+      .hw-spine-left,
+      .hw-btn {
+        position: absolute;
+        display: none;
+      }
+      .style-duo-open .hw-hinge-top,
+      .style-duo-open .hw-hinge-bottom,
+      .style-fold .hw-hinge-top,
+      .style-fold .hw-hinge-bottom {
+        display: block;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 62px;
+        height: 9px;
+        background: var(--ti-hinge);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .style-duo-open .hw-hinge-top,
+      .style-fold .hw-hinge-top {
+        top: -7px;
+        border-radius: 6px 6px 2px 2px;
+      }
+      .style-duo-open .hw-hinge-bottom,
+      .style-fold .hw-hinge-bottom {
+        bottom: -7px;
+        border-radius: 2px 2px 6px 6px;
+      }
+      .style-duo-open .hw-hinge-top::after,
+      .style-duo-open .hw-hinge-bottom::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 1px;
+        bottom: 1px;
+        width: 1px;
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .style-duo-cover .hw-spine-left {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        left: 0;
+        top: 2px;
+        bottom: 2px;
+        width: 17px;
+        border-radius: 14px 3px 3px 14px;
+        background: var(--ti-spine);
+        box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.75), inset 1px 0 0 rgba(255, 255, 255, 0.25);
+      }
+      .style-duo-cover .hw-spine-left::after {
+        content: "iPHONE DUO";
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 7px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.38);
+      }
+      .finish-star-white.style-duo-cover .hw-spine-left::after {
+        color: rgba(20, 20, 20, 0.42);
+      }
+      .style-duo-open .hw-touchid,
+      .style-duo-cover .hw-touchid,
+      .style-iphone .hw-touchid {
+        display: block;
+        right: -9px;
+        top: 22%;
+        width: 4px;
+        height: 58px;
+        border-radius: 0 3px 3px 0;
+        background: var(--ti-btn);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      }
+      .style-duo-open .hw-touchid,
+      .style-duo-cover .hw-touchid {
+        height: 66px;
+        border-right: 1px solid rgba(255, 255, 255, 0.45);
+      }
+      .style-duo-open .hw-action,
+      .style-iphone .hw-action {
+        display: block;
+        left: -9px;
+        top: 15%;
+        width: 4px;
+        height: 22px;
+        border-radius: 3px 0 0 3px;
+        background: var(--ti-btn);
+      }
+      .style-duo-open .hw-vol-up,
+      .style-iphone .hw-vol-up {
+        display: block;
+        left: -9px;
+        top: 23%;
+        width: 4px;
+        height: 38px;
+        border-radius: 3px 0 0 3px;
+        background: var(--ti-btn);
+      }
+      .style-duo-open .hw-vol-down,
+      .style-iphone .hw-vol-down {
+        display: block;
+        left: -9px;
+        top: 32%;
+        width: 4px;
+        height: 38px;
+        border-radius: 3px 0 0 3px;
+        background: var(--ti-btn);
+      }
+      .style-duo-cover .hw-vol-up {
+        display: block;
+        right: -9px;
+        top: 40%;
+        width: 4px;
+        height: 34px;
+        border-radius: 0 3px 3px 0;
+        background: var(--ti-btn);
+      }
+      .style-duo-cover .hw-vol-down {
+        display: block;
+        right: -9px;
+        top: 48%;
+        width: 4px;
+        height: 34px;
+        border-radius: 0 3px 3px 0;
+        background: var(--ti-btn);
+      }
 
       .phone-screen {
         position: relative;
@@ -472,6 +654,30 @@
         height: 12px;
         border-radius: 999px;
         background: #0e0e0e;
+      }
+      .notch-classic {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        width: 132px;
+        height: 24px;
+        border-radius: 0 0 16px 16px;
+        background: #0c0c0c;
+      }
+      .under-display-cam {
+        position: absolute;
+        left: 74%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 35%, rgba(92, 132, 220, 0.45), rgba(16, 18, 24, 0.25) 68%, transparent 72%);
+        border: 1px solid rgba(0, 0, 0, 0.14);
+      }
+      .dark-chrome .under-display-cam {
+        border-color: rgba(255, 255, 255, 0.14);
       }
       .fold-hinge {
         position: absolute;
@@ -679,20 +885,31 @@
       <section class="stage-wrap">
         <div class="duo-quick-bar" id="duoQuickBar" aria-label="iPhone Duo screen sizes">
           <span class="duo-badge">iPhone Duo</span>
+          <button type="button" id="foldToggleBtn" class="primary-btn" style="padding: 6px 11px; font-size: 11px">Fold ↔ Unfold</button>
+          <button type="button" id="finishToggleBtn" title="Switch iPhone Duo Titanium Finish">Night Sky</button>
           <button type="button" data-device="iphone-duo-open">Unfolded 890×626</button>
-          <button type="button" data-device="iphone-duo-safari-p">Inner Safari 669×902</button>
-          <button type="button" data-device="iphone-duo-safari-l">Inner Land 951×620</button>
-          <button type="button" data-device="iphone-duo-split">Split View 385×867</button>
+          <button type="button" data-device="iphone-duo-inner-pt">Inner 669×951</button>
+          <button type="button" data-device="iphone-duo-safari-p">Safari 669×902</button>
+          <button type="button" data-device="iphone-duo-safari-l">Land 951×620</button>
+          <button type="button" data-device="iphone-duo-split">Split 385×867</button>
           <button type="button" data-device="iphone-duo-cover">Cover 466×678</button>
           <button type="button" data-device="iphone-duo-cover-safari">Cover Safari 382×618</button>
-          <button type="button" data-device="iphone-duo-cover-land">Cover Land 594×406</button>
         </div>
         <div class="stage-bar" id="stageBar"></div>
         <div class="stage-devices" id="stageDevices">
           <div class="device-slot" id="primarySlot">
             <div class="device-slot-title" id="primaryTitle"></div>
             <div class="scale-holder" id="primaryHolder">
-              <div class="phone-bezel style-fold" id="primaryBezel">
+              <div class="phone-bezel style-duo-open" id="primaryBezel">
+                <div class="hw-frame" aria-hidden="true">
+                  <span class="hw-hinge-top"></span>
+                  <span class="hw-hinge-bottom"></span>
+                  <span class="hw-spine-left"></span>
+                  <span class="hw-btn hw-touchid"></span>
+                  <span class="hw-btn hw-action"></span>
+                  <span class="hw-btn hw-vol-up"></span>
+                  <span class="hw-btn hw-vol-down"></span>
+                </div>
                 <div class="phone-screen">
                   <div class="status-bar">
                     <span class="js-clock">9:41</span>
@@ -724,6 +941,15 @@
             </div>
             <div class="scale-holder" id="secondaryHolder">
               <div class="phone-bezel style-ultra" id="secondaryBezel">
+                <div class="hw-frame" aria-hidden="true">
+                  <span class="hw-hinge-top"></span>
+                  <span class="hw-hinge-bottom"></span>
+                  <span class="hw-spine-left"></span>
+                  <span class="hw-btn hw-touchid"></span>
+                  <span class="hw-btn hw-action"></span>
+                  <span class="hw-btn hw-vol-up"></span>
+                  <span class="hw-btn hw-vol-down"></span>
+                </div>
                 <div class="phone-screen">
                   <div class="status-bar">
                     <span class="js-clock">9:41</span>
@@ -778,32 +1004,40 @@
 </html>`;
 
       const DEVICES = [
-        // iPhone Duo (Official 7.6" Inner 1878×2670 @3x & 5.4" Cover 1398×2034 @3x)
-        { id: "iphone-duo-open", name: "iPhone Duo — Unfolded (7.6\" Inner)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 890, h: 626, style: "fold", notch: "island", os: "iOS · 3x (1878×2670)", form: "7.6\" Inner Full Display", foldable: true },
-        { id: "iphone-duo-safari-p", name: "iPhone Duo — Inner Safari (Portrait)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 669, h: 902, style: "fold", notch: "island", os: "iOS Safari · 3x", form: "7.6\" Inner Safari (SVH 867)", foldable: true },
-        { id: "iphone-duo-safari-l", name: "iPhone Duo — Inner Safari (Landscape)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 951, h: 620, style: "fold", notch: "island", os: "iOS Safari · 3x", form: "7.6\" Inner Landscape (SVH 585)", foldable: true },
-        { id: "iphone-duo-split", name: "iPhone Duo — Split View (Half Pane)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 385, h: 867, style: "iphone", notch: "island", os: "iOS Split View · 3x", form: "Side-by-Side App Pane", foldable: false },
-        { id: "iphone-duo-cover", name: "iPhone Duo — Cover Display (5.4\" Full)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 466, h: 678, style: "iphone", notch: "island", os: "iOS · 3x (1398×2034)", form: "5.4\" Passport Cover", foldable: false },
-        { id: "iphone-duo-cover-safari", name: "iPhone Duo — Cover Safari (Portrait)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 382, h: 618, style: "iphone", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover w/ Side Toolbar", foldable: false },
-        { id: "iphone-duo-cover-land", name: "iPhone Duo — Cover Safari (Landscape)", group: "iPhone Duo (Real 7.6\" & 5.4\" Sizes)", category: ["apple", "foldable"], w: 594, h: 406, style: "iphone", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover Landscape", foldable: false },
+        // iPhone Duo (Official apple.com/iphone-duo/specs/ — 7.6" Inner 1878×2670 @3x & 5.4" Cover 1398×2034 @3x)
+        { id: "iphone-duo-open", name: "iPhone Duo — Unfolded (7.6\" Book)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 890, h: 626, style: "duo-open", notch: "udc", os: "iOS 27 · 3x (1878×2670)", form: "7.6\" Titanium Foldable (5.2mm)", foldable: true },
+        { id: "iphone-duo-inner-pt", name: "iPhone Duo — Inner Logical (Portrait)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 669, h: 951, style: "duo-open", notch: "udc", os: "iOS 27 · 3x (2007×2853 pt)", form: "7.6\" Inner Portrait", foldable: true },
+        { id: "iphone-duo-safari-p", name: "iPhone Duo — Inner Safari (Portrait)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 669, h: 902, style: "duo-open", notch: "udc", os: "iOS Safari · 3x", form: "7.6\" Inner Safari (SVH 867)", foldable: true },
+        { id: "iphone-duo-safari-l", name: "iPhone Duo — Inner Safari (Landscape)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 951, h: 620, style: "duo-open", notch: "udc", os: "iOS Safari · 3x", form: "7.6\" Inner Landscape (SVH 585)", foldable: true },
+        { id: "iphone-duo-split", name: "iPhone Duo — Split View (Half Pane)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 385, h: 867, style: "duo-cover", notch: "udc", os: "iOS Split View · 3x", form: "Side-by-Side App Pane", foldable: false },
+        { id: "iphone-duo-cover", name: "iPhone Duo — Cover Display (5.4\" Folded)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 466, h: 678, style: "duo-cover", notch: "island", os: "iOS 27 · 3x (1398×2034)", form: "5.4\" Passport Cover (11.3mm)", foldable: false },
+        { id: "iphone-duo-cover-safari", name: "iPhone Duo — Cover Safari (Portrait)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 382, h: 618, style: "duo-cover", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover w/ Side Toolbar", foldable: false },
+        { id: "iphone-duo-cover-land", name: "iPhone Duo — Cover Safari (Landscape)", group: "iPhone Duo (7.6\" Inner & 5.4\" Cover)", category: ["apple", "foldable"], w: 594, h: 406, style: "duo-cover", notch: "island", os: "iOS Safari · 3x", form: "5.4\" Cover Landscape", foldable: false },
 
         // Other Foldables
         { id: "galaxy-z-fold-open", name: "Samsung Galaxy Z Fold (Open)", group: "Other Foldables", category: ["samsung", "foldable"], w: 717, h: 882, style: "fold", notch: "punch", os: "Android One UI", form: "Foldable Inner Display", foldable: true },
         { id: "galaxy-z-fold-cover", name: "Samsung Galaxy Z Fold (Cover)", group: "Other Foldables", category: ["samsung", "foldable"], w: 344, h: 882, style: "galaxy", notch: "punch", os: "Android One UI", form: "Narrow Cover Display", foldable: false },
         { id: "galaxy-z-flip", name: "Samsung Galaxy Z Flip", group: "Other Foldables", category: ["samsung", "foldable"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android One UI", form: "Tall Clamshell", foldable: false },
 
-        // Apple iPhone 15 - 18
-        { id: "iphone-15", name: "iPhone 15 / 15 Pro", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
-        { id: "iphone-15-pm", name: "iPhone 15 Pro Max", group: "Apple iPhone", category: ["apple"], w: 430, h: 932, style: "iphone", notch: "island", os: "iOS", form: "6.7\" Dynamic Island" },
-        { id: "iphone-16", name: "iPhone 16", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        // Apple iPhone (Active apple.com Lineup + Classics)
+        { id: "iphone-18-pm", name: "iPhone 18 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS · 3x (1320×2868)", form: "6.9\" Pro Max" },
+        { id: "iphone-18-pro", name: "iPhone 18 Pro", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS · 3x (1206×2622)", form: "6.3\" Pro" },
+        { id: "iphone-air", name: "iPhone Air", group: "Apple iPhone", category: ["apple"], w: 420, h: 912, style: "iphone", notch: "island", os: "iOS · 3x (1260×2736)", form: "6.5\" Ultra-Thin" },
+        { id: "iphone-17", name: "iPhone 17", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS · 3x (1206×2622)", form: "6.3\" ProMotion" },
+        { id: "iphone-17e", name: "iPhone 17e", group: "Apple iPhone", category: ["apple"], w: 390, h: 844, style: "iphone", notch: "notch", os: "iOS · 3x (1170×2532)", form: "6.1\" Classic Notch" },
+        { id: "iphone-16", name: "iPhone 16", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS · 3x (1179×2556)", form: "6.1\" Dynamic Island" },
         { id: "iphone-16-pro", name: "iPhone 16 Pro", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Dynamic Island" },
         { id: "iphone-16-pm", name: "iPhone 16 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Dynamic Island" },
-        { id: "iphone-17", name: "iPhone 17", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" ProMotion" },
-        { id: "iphone-17-air", name: "iPhone 17 Air", group: "Apple iPhone", category: ["apple"], w: 420, h: 912, style: "iphone", notch: "island", os: "iOS", form: "6.6\" Ultra-Thin" },
-        { id: "iphone-17-pm", name: "iPhone 17 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Pro Max" },
-        { id: "iphone-18", name: "iPhone 18", group: "Apple iPhone", category: ["apple"], w: 402, h: 874, style: "iphone", notch: "island", os: "iOS", form: "6.3\" Next-Gen" },
-        { id: "iphone-18-pm", name: "iPhone 18 Pro Max", group: "Apple iPhone", category: ["apple"], w: 440, h: 956, style: "iphone", notch: "island", os: "iOS", form: "6.9\" Next-Gen Max" },
+        { id: "iphone-15", name: "iPhone 15 / 15 Pro", group: "Apple iPhone", category: ["apple"], w: 393, h: 852, style: "iphone", notch: "island", os: "iOS", form: "6.1\" Dynamic Island" },
+        { id: "iphone-15-pm", name: "iPhone 15 Pro Max", group: "Apple iPhone", category: ["apple"], w: 430, h: 932, style: "iphone", notch: "island", os: "iOS", form: "6.7\" Dynamic Island" },
         { id: "iphone-se", name: "iPhone SE (Compact)", group: "Apple iPhone", category: ["apple"], w: 375, h: 667, style: "classic", notch: "none", os: "iOS", form: "4.7\" Classic Bezel" },
+
+        // Apple iPad (Active apple.com Lineup)
+        { id: "ipad-pro-13", name: "iPad Pro (M5) 13\"", group: "Apple iPad", category: ["apple"], w: 1032, h: 1376, style: "fold", notch: "none", os: "iPadOS · 2x (2064×2752)", form: "13\" Tandem OLED" },
+        { id: "ipad-pro-11", name: "iPad Pro (M5) 11\"", group: "Apple iPad", category: ["apple"], w: 834, h: 1210, style: "fold", notch: "none", os: "iPadOS · 2x (1668×2420)", form: "11\" Tandem OLED" },
+        { id: "ipad-air-13", name: "iPad Air (M4) 13\"", group: "Apple iPad", category: ["apple"], w: 1024, h: 1366, style: "fold", notch: "none", os: "iPadOS · 2x (2048×2732)", form: "13\" Liquid Retina" },
+        { id: "ipad-air-11", name: "iPad Air (M4) / iPad 11\"", group: "Apple iPad", category: ["apple"], w: 820, h: 1180, style: "fold", notch: "none", os: "iPadOS · 2x (1640×2360)", form: "11\" Liquid Retina" },
+        { id: "ipad-mini", name: "iPad mini (A20 Pro) 8.5\" OLED", group: "Apple iPad", category: ["apple"], w: 756, h: 1158, style: "fold", notch: "none", os: "iPadOS · 2x (1512×2316)", form: "8.5\" Super Retina XDR" },
 
         // Samsung Galaxy S24 - S27
         { id: "galaxy-s24", name: "Samsung Galaxy S24", group: "Samsung Galaxy", category: ["samsung"], w: 360, h: 780, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.2\" Compact Flagship" },
@@ -813,10 +1047,9 @@
         { id: "galaxy-s27", name: "Samsung Galaxy S27", group: "Samsung Galaxy", category: ["samsung"], w: 384, h: 832, style: "galaxy", notch: "punch", os: "Android One UI", form: "6.3\" Next-Gen Galaxy" },
         { id: "galaxy-s27-ultra", name: "Samsung Galaxy S27 Ultra", group: "Samsung Galaxy", category: ["samsung"], w: 420, h: 932, style: "ultra", notch: "punch", os: "Android One UI", form: "6.9\" Next-Gen Ultra" },
 
-        // Pixel, Standard Android, Tablet, Custom
-        { id: "pixel-9-pro", name: "Google Pixel 9 Pro", group: "Pixel / Android / Tablet", category: ["android"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android", form: "6.3\" Pixel" },
-        { id: "android-budget", name: "Android Standard (Redmi/Realme)", group: "Pixel / Android / Tablet", category: ["android"], w: 360, h: 800, style: "galaxy", notch: "punch", os: "Android", form: "Standard Mobile" },
-        { id: "ipad-mini", name: "iPad Mini / Tablet", group: "Pixel / Android / Tablet", category: ["apple", "android"], w: 768, h: 1024, style: "fold", notch: "none", os: "Tablet", form: "md Breakpoint (768px)" },
+        // Pixel & Standard Android
+        { id: "pixel-9-pro", name: "Google Pixel 9 Pro", group: "Pixel / Android", category: ["android"], w: 412, h: 915, style: "galaxy", notch: "punch", os: "Android", form: "6.3\" Pixel" },
+        { id: "android-budget", name: "Android Standard (Redmi/Realme)", group: "Pixel / Android", category: ["android"], w: 360, h: 800, style: "galaxy", notch: "punch", os: "Android", form: "Standard Mobile" },
       ];
 
       let customDevice = null;
@@ -832,11 +1065,14 @@
       let showHinge = true;
       let zoomMode = "auto";
       let sidebarOpen = false;
+      let duoFinish = "night-sky"; // "night-sky" | "star-white"
 
       const mainLayout = document.getElementById("mainLayout");
       const sidebarBtn = document.getElementById("sidebarBtn");
       const closeSidebarBtn = document.getElementById("closeSidebarBtn");
       const duoQuickBar = document.getElementById("duoQuickBar");
+      const foldToggleBtn = document.getElementById("foldToggleBtn");
+      const finishToggleBtn = document.getElementById("finishToggleBtn");
       const primarySelect = document.getElementById("primarySelect");
       const secondarySelect = document.getElementById("secondarySelect");
       const modeGroup = document.getElementById("modeGroup");
@@ -943,9 +1179,13 @@
       }
 
       function syncDuoQuickBar() {
-        duoQuickBar.querySelectorAll("button").forEach((b) => {
+        duoQuickBar.querySelectorAll("button[data-device]").forEach((b) => {
           b.classList.toggle("active", b.dataset.device === primaryId);
         });
+        const isCover = primaryId.startsWith("iphone-duo-cover");
+        foldToggleBtn.textContent = isCover ? "Unfold 7.6\"" : "Fold 5.4\"";
+        finishToggleBtn.textContent = duoFinish === "star-white" ? "Star White" : "Night Sky";
+        finishToggleBtn.classList.toggle("active", duoFinish === "star-white");
       }
 
       function computeScale(bezelW, bezelH) {
@@ -996,8 +1236,8 @@
       function applyDeviceToSlot(device, holder, bezel, notchEl, hingeEl, titleEl) {
         const w = landscape ? device.h : device.w;
         const h = landscape ? device.w : device.h;
-        const extraH = device.style === "classic" ? 88 : 24;
-        const extraW = device.style === "classic" ? 28 : 24;
+        const extraH = device.style === "classic" ? 88 : device.style === "duo-open" ? 28 : 24;
+        const extraW = device.style === "classic" ? 28 : device.style === "duo-cover" ? 38 : device.style === "duo-open" ? 28 : 24;
         const bezelW = w + extraW;
         const bezelH = h + extraH;
         const scale = computeScale(bezelW, bezelH);
@@ -1008,12 +1248,21 @@
 
         holder.style.width = `${Math.round(bezelW * scale)}px`;
         holder.style.height = `${Math.round(bezelH * scale)}px`;
-        bezel.className = `phone-bezel style-${device.style}${showChrome ? "" : " hide-chrome"}${showHinge ? "" : " hide-hinge"}${darkBar ? " dark-chrome" : ""}`;
+        bezel.className = `phone-bezel style-${device.style}${duoFinish === "star-white" ? " finish-star-white" : ""}${showChrome ? "" : " hide-chrome"}${showHinge ? "" : " hide-hinge"}${darkBar ? " dark-chrome" : ""}`;
         bezel.style.width = `${bezelW}px`;
         bezel.style.height = `${bezelH}px`;
         bezel.style.zoom = scale < 1 ? String(scale) : "";
 
-        notchEl.className = device.notch === "island" ? "dynamic-island" : device.notch === "punch" ? "punch-hole" : "";
+        notchEl.className =
+          device.notch === "island"
+            ? "dynamic-island"
+            : device.notch === "punch"
+              ? "punch-hole"
+              : device.notch === "notch"
+                ? "notch-classic"
+                : device.notch === "udc"
+                  ? "under-display-cam"
+                  : "";
         hingeEl.style.display = device.foldable && showHinge ? "block" : "none";
       }
 
@@ -1023,7 +1272,17 @@
         const h = landscape ? d.w : d.h;
         document.getElementById("specViewport").textContent = `${w} × ${h} px`;
         document.getElementById("specBp").textContent = tailwindBreakpoint(w);
-        document.getElementById("specNotch").textContent = `${d.os} · ${d.notch === "island" ? "Dynamic Island" : d.notch === "punch" ? "Punch-Hole" : "Classic"}`;
+        const cutoutLabel =
+          d.notch === "island"
+            ? "Dynamic Island"
+            : d.notch === "punch"
+              ? "Punch-Hole"
+              : d.notch === "notch"
+                ? "Classic Notch"
+                : d.notch === "udc"
+                  ? "Under-Display Cam · Touch ID"
+                  : "Clean Bezel";
+        document.getElementById("specNotch").textContent = `${d.os} · ${cutoutLabel}`;
         document.getElementById("specForm").textContent = d.form;
 
         stageBar.innerHTML = `
@@ -1146,8 +1405,20 @@
         renderAll();
       });
 
+      foldToggleBtn.addEventListener("click", () => {
+        primaryId = primaryId.startsWith("iphone-duo-cover") ? "iphone-duo-open" : "iphone-duo-cover";
+        landscape = false;
+        rotateBtn.classList.remove("active");
+        renderAll();
+      });
+
+      finishToggleBtn.addEventListener("click", () => {
+        duoFinish = duoFinish === "night-sky" ? "star-white" : "night-sky";
+        renderAll();
+      });
+
       duoQuickBar.addEventListener("click", (e) => {
-        const btn = e.target.closest("button");
+        const btn = e.target.closest("button[data-device]");
         if (!btn) return;
         primaryId = btn.dataset.device;
         landscape = false;

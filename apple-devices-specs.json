@@ -1,0 +1,186 @@
+{
+  "scraped_at": "2026-12-08",
+  "source_domain": "apple.com",
+  "iphone_duo": {
+    "official_name": "iPhone Duo",
+    "announced_date": "2026-09-09",
+    "release_date": "2026-10-23",
+    "urls": {
+      "product": "https://www.apple.com/iphone-duo/",
+      "specs": "https://www.apple.com/iphone-duo/specs/"
+    },
+    "starting_price_usd": 1999,
+    "base_storage": "256GB",
+    "storage_options_gb": [256, 512, 1024, 2048],
+    "chip": "Apple A20 Pro (6-core CPU, 7-core GPU, Dual 16-core Neural Engine)",
+    "biometrics": "Touch ID (side button)",
+    "dimensions_mm": {
+      "unfolded": { "width": 164.6, "height": 117.8, "thickness": 5.2 },
+      "folded": { "width": 84.1, "height": 117.8, "thickness": 11.3 }
+    },
+    "weight_g": 254,
+    "displays": {
+      "inner_unfolded": {
+        "diagonal_inches": 7.6,
+        "physical_resolution_px": { "width": 1878, "height": 2670 },
+        "ppi": 430,
+        "dpr": 3,
+        "refresh_rate": "ProMotion 120Hz",
+        "css_viewport_logical_pt": { "portrait": "669x951", "landscape": "951x669" },
+        "css_viewport_raw_3x": { "portrait": "626x890", "landscape": "890x626" },
+        "safari_viewport_lvh": { "portrait": "669x902", "landscape": "951x620" }
+      },
+      "outer_cover": {
+        "diagonal_inches": 5.4,
+        "physical_resolution_px": { "width": 1398, "height": 2034 },
+        "ppi": 460,
+        "dpr": 3,
+        "refresh_rate": "ProMotion 120Hz",
+        "css_viewport_logical_pt": { "portrait": "466x678", "landscape": "678x466" },
+        "safari_viewport_lvh": { "portrait": "382x618", "landscape": "594x406" }
+      }
+    }
+  },
+  "iphones": [
+    {
+      "model_name": "iPhone 18 Pro Max",
+      "official_url": "https://www.apple.com/iphone-18-pro/",
+      "specs_url": "https://www.apple.com/iphone-18-pro/specs/",
+      "display_inches": 6.9,
+      "physical_resolution_px": "1320x2868",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 440, "height": 956 },
+      "cutout": "Dynamic Island",
+      "starting_price_usd": 1299
+    },
+    {
+      "model_name": "iPhone 18 Pro",
+      "official_url": "https://www.apple.com/iphone-18-pro/",
+      "specs_url": "https://www.apple.com/iphone-18-pro/specs/",
+      "display_inches": 6.3,
+      "physical_resolution_px": "1206x2622",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 402, "height": 874 },
+      "cutout": "Dynamic Island",
+      "starting_price_usd": 1199
+    },
+    {
+      "model_name": "iPhone Air",
+      "official_url": "https://www.apple.com/iphone-air/",
+      "specs_url": "https://www.apple.com/iphone-air/specs/",
+      "display_inches": 6.5,
+      "physical_resolution_px": "1260x2736",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 420, "height": 912 },
+      "cutout": "Dynamic Island",
+      "starting_price_usd": 1099
+    },
+    {
+      "model_name": "iPhone 17",
+      "official_url": "https://www.apple.com/iphone-17/",
+      "specs_url": "https://www.apple.com/iphone-17/specs/",
+      "display_inches": 6.3,
+      "physical_resolution_px": "1206x2622",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 402, "height": 874 },
+      "cutout": "Dynamic Island",
+      "starting_price_usd": 899
+    },
+    {
+      "model_name": "iPhone 16",
+      "official_url": "https://www.apple.com/shop/buy-iphone/iphone-16",
+      "specs_url": "https://www.apple.com/iphone-16/specs/",
+      "display_inches": 6.1,
+      "physical_resolution_px": "1179x2556",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 393, "height": 852 },
+      "cutout": "Dynamic Island",
+      "starting_price_usd": 799
+    },
+    {
+      "model_name": "iPhone 17e",
+      "official_url": "https://www.apple.com/iphone-17e/",
+      "specs_url": "https://www.apple.com/iphone-17e/specs/",
+      "display_inches": 6.1,
+      "physical_resolution_px": "1170x2532",
+      "ppi": 460,
+      "dpr": 3,
+      "css_viewport_px": { "width": 390, "height": 844 },
+      "cutout": "Notch",
+      "starting_price_usd": 699
+    }
+  ],
+  "ipads": [
+    {
+      "model_name": "iPad Pro (M5) 13-inch",
+      "official_url": "https://www.apple.com/ipad-pro/",
+      "display_inches": 13.0,
+      "physical_resolution_px": "2064x2752",
+      "ppi": 264,
+      "dpr": 2,
+      "css_viewport_px": { "width": 1032, "height": 1376 },
+      "chip": "Apple M5",
+      "starting_price_usd": 1499
+    },
+    {
+      "model_name": "iPad Pro (M5) 11-inch",
+      "official_url": "https://www.apple.com/ipad-pro/",
+      "display_inches": 11.0,
+      "physical_resolution_px": "1668x2420",
+      "ppi": 264,
+      "dpr": 2,
+      "css_viewport_px": { "width": 834, "height": 1210 },
+      "chip": "Apple M5",
+      "starting_price_usd": 1199
+    },
+    {
+      "model_name": "iPad Air (M4) 13-inch",
+      "official_url": "https://www.apple.com/ipad-air/",
+      "display_inches": 13.0,
+      "physical_resolution_px": "2048x2732",
+      "ppi": 264,
+      "dpr": 2,
+      "css_viewport_px": { "width": 1024, "height": 1366 },
+      "chip": "Apple M4",
+      "starting_price_usd": 949
+    },
+    {
+      "model_name": "iPad Air (M4) 11-inch",
+      "official_url": "https://www.apple.com/ipad-air/",
+      "display_inches": 11.0,
+      "physical_resolution_px": "1640x2360",
+      "ppi": 264,
+      "dpr": 2,
+      "css_viewport_px": { "width": 820, "height": 1180 },
+      "chip": "Apple M4",
+      "starting_price_usd": 749
+    },
+    {
+      "model_name": "iPad (A16) 11-inch",
+      "official_url": "https://www.apple.com/ipad-11/",
+      "display_inches": 11.0,
+      "physical_resolution_px": "1640x2360",
+      "ppi": 264,
+      "dpr": 2,
+      "css_viewport_px": { "width": 820, "height": 1180 },
+      "chip": "Apple A16",
+      "starting_price_usd": 449
+    },
+    {
+      "model_name": "iPad mini (A20 Pro) 8.5-inch",
+      "official_url": "https://www.apple.com/ipad-mini/",
+      "display_inches": 8.5,
+      "physical_resolution_px": "1512x2316",
+      "ppi": 326,
+      "dpr": 2,
+      "css_viewport_px": { "width": 756, "height": 1158 },
+      "chip": "Apple A20 Pro",
+      "starting_price_usd": 699
+    }
+  ]
+}
