@@ -193,6 +193,12 @@
         padding: 18px;
         align-items: start;
       }
+      main.sidebar-collapsed {
+        grid-template-columns: 1fr;
+      }
+      main.sidebar-collapsed aside {
+        display: none;
+      }
       @media (max-width: 980px) {
         main { grid-template-columns: 1fr; }
       }
@@ -205,6 +211,25 @@
         gap: 14px;
         max-height: calc(100dvh - 138px);
         overflow-y: auto;
+      }
+      .aside-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .aside-head strong {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .aside-head button {
+        padding: 5px 9px;
+        font-size: 11px;
+        border: 1px solid var(--border);
       }
       .section-label {
         font-size: 10.5px;
@@ -528,6 +553,7 @@
         </div>
 
         <div class="group">
+          <button type="button" id="sidebarBtn" aria-expanded="false" aria-controls="sidePanel">Panel</button>
           <button type="button" id="compareBtn">Side-by-Side</button>
           <button type="button" id="rotateBtn">Rotate</button>
           <button type="button" id="hingeBtn" class="active">Fold Guide</button>
@@ -566,8 +592,13 @@
       </div>
     </section>
 
-    <main>
-      <aside>
+    <main id="mainLayout" class="sidebar-collapsed">
+      <aside id="sidePanel">
+        <div class="aside-head">
+          <strong>Options &amp; Specs</strong>
+          <button type="button" id="closeSidebarBtn" aria-label="Minimize side panel">Minimize</button>
+        </div>
+
         <div>
           <p class="section-label">Custom Viewport Size</p>
           <div class="custom-dim-row">
@@ -755,7 +786,11 @@
       let darkBar = false;
       let showHinge = true;
       let zoomMode = "auto";
+      let sidebarOpen = false;
 
+      const mainLayout = document.getElementById("mainLayout");
+      const sidebarBtn = document.getElementById("sidebarBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
       const primarySelect = document.getElementById("primarySelect");
       const secondarySelect = document.getElementById("secondarySelect");
       const modeGroup = document.getElementById("modeGroup");
@@ -858,7 +893,8 @@
 
       function computeScale(bezelW, bezelH) {
         if (zoomMode !== "auto") return Number(zoomMode);
-        const availW = Math.max(320, window.innerWidth - (window.innerWidth > 980 ? 360 : 40));
+        const sideOffset = sidebarOpen && window.innerWidth > 980 ? 360 : 40;
+        const availW = Math.max(320, window.innerWidth - sideOffset);
         const availH = Math.max(460, window.innerHeight - 210);
         const slotAvailW = compareMode ? (availW - 36) / 2 : availW;
         const s = Math.min(1, slotAvailW / bezelW, availH / bezelH);
@@ -963,6 +999,14 @@
         renderStage();
       }
 
+      function setSidebarOpen(open) {
+        sidebarOpen = open;
+        mainLayout.classList.toggle("sidebar-collapsed", !sidebarOpen);
+        sidebarBtn.classList.toggle("active", sidebarOpen);
+        sidebarBtn.setAttribute("aria-expanded", String(sidebarOpen));
+        renderStage();
+      }
+
       function switchMode(nextMode) {
         mode = nextMode;
         modeGroup.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
@@ -970,6 +1014,9 @@
         presetPills.style.display = mode === "url" ? "flex" : "none";
         htmlPanel.style.display = mode === "html" ? "block" : "none";
         imagePanel.style.display = mode === "image" ? "block" : "none";
+        if (mode === "html" || mode === "image") {
+          setSidebarOpen(true);
+        }
         applyContentToFrames();
       }
 
@@ -1053,6 +1100,12 @@
         renderStage();
       });
 
+      sidebarBtn.addEventListener("click", () => {
+        setSidebarOpen(!sidebarOpen);
+      });
+      closeSidebarBtn.addEventListener("click", () => {
+        setSidebarOpen(false);
+      });
       compareBtn.addEventListener("click", () => {
         compareMode = !compareMode;
         compareBtn.classList.toggle("active", compareMode);
