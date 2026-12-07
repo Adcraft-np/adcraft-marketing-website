@@ -2,7 +2,7 @@
 
 A free, zero-install multi-device website and UI preview studio for designers and developers.
 
-**Live Website:** https://adande017.github.io/phone-preview-lab/
+**Live Website:** https://adcraft-np.github.io/adcraft-marketing-website/
 
 ## What You Can Preview
 
